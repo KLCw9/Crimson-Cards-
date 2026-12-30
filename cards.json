@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Crimson Vanguard",
+    "rarity": "عادي",
+    "power": 35
+  },
+  {
+    "name": "Scarlet Phantom",
+    "rarity": "نادر",
+    "power": 58
+  },
+  {
+    "name": "Night Sovereign",
+    "rarity": "ملحمي",
+    "power": 77
+  },
+  {
+    "name": "Blood Crown",
+    "rarity": "أسطوري",
+    "power": 96
+  },
+  {
+    "name": "Obsidian Raven",
+    "rarity": "نادر",
+    "power": 61
+  },
+  {
+    "name": "Eclipse Hunter",
+    "rarity": "ملحمي",
+    "power": 82
+  },
+  {
+    "name": "Ruby Warden",
+    "rarity": "عادي",
+    "power": 42
+  },
+  {
+    "name": "The Red Emperor",
+    "rarity": "أسطوري",
+    "power": 99
+  }
+]
