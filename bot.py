@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
-ADMIN_USER_ID = 123456789
+ADMIN_USER_ID = 1588572749708918939
 DB_PATH = os.getenv("DATABASE_PATH", "crimson_cards.db")
 DRAW_COOLDOWN_MINUTES = int(os.getenv("DRAW_COOLDOWN_MINUTES", "30"))
 MAX_CARD_USES = 3
