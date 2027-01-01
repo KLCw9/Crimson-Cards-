@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
+ADMIN_USER_ID = 123456789
 DB_PATH = os.getenv("DATABASE_PATH", "crimson_cards.db")
 DRAW_COOLDOWN_MINUTES = int(os.getenv("DRAW_COOLDOWN_MINUTES", "30"))
 MAX_CARD_USES = 3
@@ -63,6 +64,7 @@ def card_embed(card, owner=None):
     return e
 
 intents = discord.Intents.default()
+intents.message_content = True
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
@@ -250,7 +252,43 @@ async def help_command(interaction: discord.Interaction):
     e.add_field(name="إحصائيات", value="`/profile` ملفي\n`/leaderboard` الصدارة\n`/map` خريطة البطاقات", inline=False)
     e.add_field(name="فعاليات", value="`/event` إعلان فعالية (للإدارة)", inline=False)
     await interaction.response.send_message(embed=e, ephemeral=True)
+@bot.event
+async def on_message(message):
+    if message.author.bot or message.guild is not None:
+        return
 
+    if message.author.id != ADMIN_USER_ID:
+        return
+
+    parts = message.content.split(maxsplit=2)
+
+    if not parts:
+        return
+
+    if parts[0] == "!servers":
+        guilds = "\n".join(
+            f"{g.name} — {g.id}" for g in bot.guilds
+        )
+        await message.channel.send(guilds or "لا توجد سيرفرات.")
+
+    elif parts[0] == "!channels" and len(parts) >= 2:
+        guild = bot.get_guild(int(parts[1]))
+        if not guild:
+            return await message.channel.send("السيرفر غير موجود.")
+
+        channels = "\n".join(
+            f"#{c.name} — {c.id}" for c in guild.text_channels
+        )
+        await message.channel.send(channels or "لا توجد رومات.")
+
+    elif parts[0] == "!send" and len(parts) == 3:
+        channel = bot.get_channel(int(parts[1]))
+
+        if not channel:
+            return await message.channel.send("الروم غير موجود.")
+
+        await channel.send(parts[2])
+        await message.channel.send("✅ تم الإرسال.")
 if not TOKEN:
     print("Set DISCORD_TOKEN in .env before starting the bot.")
 else:
